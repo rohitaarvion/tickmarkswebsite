@@ -1,0 +1,18 @@
+75c75
+<                 {s!.mismatch > 0 && <span>• {plural(s!.mismatch, "bill")} {s!.mismatch === 1 ? "has" : "have"} different amounts: claim what 2B shows, and ask the supplier to correct theirs if the books are right.</span>}
+---
+>                 {s!.mismatch > 0 && <span>• {plural(s!.mismatch, "bill")} {s!.mismatch === 1 ? "has" : "have"} different amounts: claim the lower of 2B and the bill, and ask the supplier to correct theirs if the books are right.</span>}
+87c87
+<               <thead><tr><th>Supplier</th><th>Bill</th><th className="num">Taxable ₹</th><th className="num">Tax in 2B ₹</th><th>In the books</th><th>Result</th></tr></thead>
+---
+>               <thead><tr><th>Supplier</th><th>Bill</th><th className="num">Taxable in 2B ₹</th><th className="num">Tax in 2B ₹</th><th>In the books</th><th>Result</th></tr></thead>
+96,97c96,97
+<                     <td className="small">{r.books ? <>{r.books.number} · {r.books.date}{r.books.doc_id ? <> · <Link to={ws(cid, `review/${r.books.doc_id}`)}>open</Link></> : <span className="muted"> · entered in Tally</span>}</> : "—"}</td>
+<                     <td><Pill tone={tone}>{label}</Pill>{r.diff_tax && Number(r.diff_tax) !== 0 && <div className="small muted">Tax differs by ₹{inr(r.diff_tax)}</div>}{!r.itc_available && <div className="small muted">2B: credit not available{r.reason ? ` (${r.reason})` : ""}</div>}</td>
+---
+>                     <td className="small">{r.books ? <>{r.books.number} · {r.books.date}{r.books.doc_id ? <> · <Link to={ws(cid, `review/${r.books.doc_id}`)}>open</Link></> : <span className="muted"> · entered in Tally</span>}<div className="muted">Taxable ₹{inr((r.books as any).taxable)}</div><div className="muted">Tax ₹{inr(String(["igst","cgst","sgst","cess"].reduce((t, k) => t + Number((r.books as any)[k] || 0), 0).toFixed(2)))}</div></> : "—"}</td>
+>                     <td><Pill tone={tone}>{label}</Pill>{r.diff_tax && Number(r.diff_tax) !== 0 && <div className="small muted">{Number(r.diff_tax) < 0 ? `2B shows ₹${inr(String(-Number(r.diff_tax)))} less tax than the bill` : `2B shows ₹${inr(r.diff_tax)} more tax than the bill`}</div>}{!r.itc_available && <div className="small muted">2B: credit not available{r.reason ? ` (${r.reason})` : ""}</div>}</td>
+103c103
+<             <More title="Booked this month, not in GSTR-2B" sub={`${run.not_in_2b.length} bills · ₹${inr(s!.itc_at_risk)} credit to hold`}>
+---
+>             <More title="Booked this month, not in GSTR-2B" sub={`${plural(run.not_in_2b.length, "bill")} · ₹${inr(s!.itc_at_risk)} credit to hold`}>

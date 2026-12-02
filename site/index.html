@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tickmarks: bills into Tally for CA firms</title>
+<meta name="description" content="Upload bills, invoices and bank statements. Tickmarks drafts the entries in your client's Tally ledgers, checks GST, and posts after you approve.">
+<meta property="og:title" content="Tickmarks: bills into Tally for CA firms">
+<meta property="og:description" content="Upload bills, invoices and bank statements. Tickmarks drafts the entries in your client's Tally ledgers, checks GST, and posts after you approve.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/tickmarks-demo-poster.jpg">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#0B3D91}a:hover{color:#062A66}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+@keyframes heroRows{0%{clip-path:inset(0 0 0 0)}1.5%,24.0%{clip-path:inset(0 0 44.4% 0)}25.2%,28.3%{clip-path:inset(0 0 37.8% 0)}29.5%,32.7%{clip-path:inset(0 0 31.6% 0)}33.9%,37.0%{clip-path:inset(0 0 25.6% 0)}38.2%,41.3%{clip-path:inset(0 0 15.5% 0)}42.5%,45.7%{clip-path:inset(0 0 9.3% 0)}46.9%,50.0%{clip-path:inset(0 0 0.0% 0)}100%{clip-path:inset(0 0 0 0)} }
+@keyframes readRows{0%{clip-path:inset(0 0 0 0)}1.5%,40.0%{clip-path:inset(0 0 44.4% 0)}41.2%,44.3%{clip-path:inset(0 0 37.8% 0)}45.5%,48.7%{clip-path:inset(0 0 31.6% 0)}49.9%,53.0%{clip-path:inset(0 0 25.6% 0)}54.2%,57.3%{clip-path:inset(0 0 15.5% 0)}58.5%,61.7%{clip-path:inset(0 0 9.3% 0)}62.9%,66.0%{clip-path:inset(0 0 0.0% 0)}100%{clip-path:inset(0 0 0 0)} }
+@keyframes uploadRows{0%{clip-path:inset(0 0 0 0)}1.5%,10.0%{clip-path:inset(0 0 83.2% 0)}11.2%,14.5%{clip-path:inset(0 0 74.9% 0)}15.7%,19.0%{clip-path:inset(0 0 66.6% 0)}20.2%,23.5%{clip-path:inset(0 0 58.2% 0)}24.7%,28.0%{clip-path:inset(0 0 49.9% 0)}29.2%,32.5%{clip-path:inset(0 0 41.6% 0)}33.7%,37.0%{clip-path:inset(0 0 33.3% 0)}38.2%,41.5%{clip-path:inset(0 0 25.0% 0)}42.7%,46.0%{clip-path:inset(0 0 16.6% 0)}47.2%,50.5%{clip-path:inset(0 0 8.3% 0)}51.7%,55.0%{clip-path:inset(0 0 0.0% 0)}100%{clip-path:inset(0 0 0 0)} }
+@keyframes tallyRows{0%{clip-path:inset(0 0 0 0)}1.5%,10.0%{clip-path:inset(0 0 68.4% 0)}11.2%,15.0%{clip-path:inset(0 0 59.9% 0)}16.2%,20.0%{clip-path:inset(0 0 51.2% 0)}21.2%,25.0%{clip-path:inset(0 0 42.8% 0)}26.2%,30.0%{clip-path:inset(0 0 34.2% 0)}31.2%,35.0%{clip-path:inset(0 0 25.7% 0)}36.2%,40.0%{clip-path:inset(0 0 17.1% 0)}41.2%,45.0%{clip-path:inset(0 0 8.5% 0)}46.2%,50.0%{clip-path:inset(0 0 0.0% 0)}100%{clip-path:inset(0 0 0 0)} }
+@keyframes gstRows{0%{clip-path:inset(0 0 0 0)}1.5%,32.0%{clip-path:inset(0 0 39.7% 0)}33.2%,42.0%{clip-path:inset(0 0 26.3% 0)}43.2%,52.0%{clip-path:inset(0 0 14.8% 0)}53.2%,62.0%{clip-path:inset(0 0 0.0% 0)}100%{clip-path:inset(0 0 0 0)} }
+@keyframes bankRows{0%{clip-path:inset(0 0 0 0)}1.5%,25.0%{clip-path:inset(0 0 58.9% 0)}26.2%,32.5%{clip-path:inset(0 0 49.4% 0)}33.7%,40.0%{clip-path:inset(0 0 34.8% 0)}41.2%,47.5%{clip-path:inset(0 0 18.8% 0)}48.7%,55.0%{clip-path:inset(0 0 0.0% 0)}100%{clip-path:inset(0 0 0 0)} }
+@keyframes scan{0%{top:0;opacity:0}3%{opacity:1}20%{top:calc(100% - 6px);opacity:1}24%,100%{top:calc(100% - 6px);opacity:0} }
+@keyframes scanTint{0%,2%{opacity:0}6%,20%{opacity:1}26%,100%{opacity:0} }
+@keyframes arrow1{0%,18%{opacity:.25;transform:translateX(0)}22%{opacity:1;transform:translateX(8px)}26%,100%{opacity:.25;transform:translateX(0)} }
+@keyframes arrow2{0%,50%{opacity:.25;transform:translateX(0)}54%{opacity:1;transform:translateX(8px)}58%,100%{opacity:.25;transform:translateX(0)} }
+@keyframes pop{0%,53%{transform:scale(1);box-shadow:0 16px 32px rgba(6,42,102,0.14)}57%{transform:scale(1.03);box-shadow:0 0 0 3px #12A150,0 16px 32px rgba(6,42,102,0.2)}62%,100%{transform:scale(1);box-shadow:0 16px 32px rgba(6,42,102,0.14)} }
+@keyframes fadeIn35{0%,24%{transform:none}28%{transform:translateY(-6px)}32%,100%{transform:none} }
+@keyframes chip{0%{transform:none}4%{transform:translateY(-4px)}8%,100%{transform:none} }
+@keyframes lift{0%,100%{transform:translateY(0);box-shadow:none}8%,20%{transform:translateY(-8px);box-shadow:0 0 0 3px #0B3D91}28%{transform:translateY(0);box-shadow:none} }
+@keyframes stepOn{0%,30%{background:#0B3D91}34%,97%{background:#C9D2DF}100%{background:#0B3D91} }
+@keyframes stepOnG{0%,30%{background:#12A150}34%,97%{background:#C9D2DF}100%{background:#12A150} }
+@keyframes tileOn{0%,100%{border-color:#2A4372;background:#13284F}5%,25%{border-color:#FFC233;background:#1B3566}32%{border-color:#2A4372;background:#13284F} }
+.mv-hero-rows{animation:heroRows 7s linear infinite}
+.mv-read-rows{animation:readRows 7s linear infinite}
+.mv-upload-rows{animation:uploadRows 7s linear infinite}
+.mv-tally-rows{animation:tallyRows 7s linear infinite}
+.mv-gst-rows{animation:gstRows 7s linear infinite}
+.mv-bank-rows{animation:bankRows 6s linear infinite}
+.mv-scan{position:absolute;left:0;right:0;height:6px;border-radius:3px;background:#FFC233;box-shadow:0 0 18px 6px rgba(255,194,51,.7);animation:scan 7s linear infinite}
+.mv-tint{position:absolute;inset:0;background:rgba(11,61,145,.12);border-radius:14px;animation:scanTint 7s linear infinite}
+.mv-arrow1{animation:arrow1 7s ease-in-out infinite}
+.mv-arrow2{animation:arrow2 7s ease-in-out infinite}
+.mv-pop{animation:pop 7s ease-out infinite}
+@keyframes vrows{0%{clip-path:inset(0 0 0 0)}1.5%,56.0%{clip-path:inset(0 0 100.0% 0)}57.2%,59.1%{clip-path:inset(0 0 87.6% 0)}60.3%,62.3%{clip-path:inset(0 0 75.1% 0)}63.5%,65.4%{clip-path:inset(0 0 62.7% 0)}66.6%,68.6%{clip-path:inset(0 0 50.2% 0)}69.8%,71.7%{clip-path:inset(0 0 35.4% 0)}72.9%,74.9%{clip-path:inset(0 0 16.3% 0)}76.1%,78.0%{clip-path:inset(0 0 0.0% 0)}100%{clip-path:inset(0 0 0 0)} }
+.mv-vrows{animation:vrows 7s linear infinite}
+.mv-fade{animation:fadeIn35 7s ease-out infinite}
+.mv-chip{animation:chip 7s ease-out infinite;animation-fill-mode:backwards}
+.mv-lift{animation:lift 7s ease-in-out infinite;animation-fill-mode:backwards}
+.mv-step{animation:stepOn 7s linear infinite}
+.mv-stepg{animation:stepOnG 7s linear infinite}
+.mv-tile{animation:tileOn 7s linear infinite}
+@media (prefers-reduced-motion: reduce){[class*=mv-]{animation:none !important;clip-path:none !important}.mv-scan,.mv-tint{display:none} }
+</style>
+<style>html{scroll-behavior:smooth}img,video{max-width:100%}</style>
+</head>
+<body>
+<div style="font-family: Inter, sans-serif; color: #0A1B3D; background: #FFFFFF">
+
+<header style="border-bottom: 1px solid #E3E8F0; background: #FFFFFF">
+  <nav style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px" aria-label="Main">
+    <a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0A1B3D">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#0B3D91"></rect><path d="M9 17.5l5.5 5.5L25 11.5" fill="none" stroke="#FFC233" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <span style="font-weight: 800; font-size: 22px">Tickmarks</span>
+    </a>
+    <div style="display: flex; flex-wrap: wrap; gap: 22px; font-size: 16px; flex-grow: 1">
+      <a href="index.html#bills" style="text-decoration: none; color: #0A1B3D; font-weight: 700" aria-current="page">How it works</a>
+      <a href="pricing.html" style="text-decoration: none; color: #33435C; font-weight: 500">Pricing</a>
+      <a href="firms.html" style="text-decoration: none; color: #33435C; font-weight: 500">For firms</a>
+      <a href="contact.html" style="text-decoration: none; color: #33435C; font-weight: 500">Contact</a>
+    </div>
+    <div style="display: flex; gap: 12px; flex-wrap: wrap">
+      <a href="https://account.aarvion.ai" style="text-decoration: none; color: #0B3D91; font-weight: 600; padding: 12px 16px">Log in</a>
+      <a href="pricing.html" style="text-decoration: none; background: #0B3D91; color: #FFFFFF; font-weight: 700; padding: 12px 20px; border-radius: 10px">Start free</a>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO: photo of a bill, the entry, in Tally -->
+<section style="background: #F5F7FA">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 72px; display: flex; flex-direction: column; gap: 40px">
+    <div style="display: flex; flex-direction: column; gap: 18px; max-width: 820px">
+      <h1 style="margin: 0; font-weight: 900; font-size: 58px; line-height: 1.05; letter-spacing: -0.02em">Your client's bills, entered in <span style="background: #FFC233; padding: 0 8px; border-radius: 6px">their Tally</span></h1>
+      <p style="margin: 0; font-size: 21px; line-height: 1.5; color: #33435C">Photo, PDF or Excel. Checked for GST. Posted to Tally after you approve.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px">
+        <a href="pricing.html" style="text-decoration: none; background: #0B3D91; color: #FFFFFF; font-weight: 700; font-size: 18px; padding: 16px 26px; border-radius: 12px">Start free</a>
+        <a href="#video" style="text-decoration: none; background: #FFFFFF; color: #0B3D91; font-weight: 700; font-size: 18px; padding: 16px 26px; border-radius: 12px; border: 2px solid #0B3D91">See it work</a>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+      <figure style="margin: 0; flex: 1 1 180px; max-width: 230px; display: flex; flex-direction: column; gap: 10px">
+        <span style="align-self: flex-start; background: #0A1B3D; color: #FFFFFF; font-weight: 800; font-size: 14px; padding: 6px 12px; border-radius: 999px">1 · WhatsApp photo</span>
+        <div style="position: relative"><img src="assets/sample-phone-photo.jpg" alt="Phone photo of a stationery bill" style="width: 100%; border-radius: 14px; box-shadow: 0 16px 32px rgba(6,42,102,0.18); display: block"><span class="mv-tint"></span><span class="mv-scan"></span></div>
+      </figure>
+      <svg width="56" height="32" viewBox="0 0 56 32" aria-hidden="true" class="mv-arrow1" style="flex: 0 0 auto"><path d="M4 16h44M36 5l12 11-12 11" fill="none" stroke="#0B3D91" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <figure style="margin: 0; flex: 2 1 380px; display: flex; flex-direction: column; gap: 10px">
+        <span style="align-self: flex-start; background: #0A1B3D; color: #FFFFFF; font-weight: 800; font-size: 14px; padding: 6px 12px; border-radius: 999px">2 · Entry in the client's ledgers</span>
+        <div style="background: #FFFFFF; border-radius: 14px; border: 1px solid #D8E0EC; box-shadow: 0 16px 32px rgba(6,42,102,0.14); overflow: hidden"><img class="mv-hero-rows" src="assets/entry-card.jpg" alt="Tickmarks screen showing the Tally entry: debits to Printing and Stationery and input GST, credit to the supplier, balanced" style="width: 100%; display: block"></div>
+      </figure>
+      <svg width="56" height="32" viewBox="0 0 56 32" aria-hidden="true" class="mv-arrow2" style="flex: 0 0 auto"><path d="M4 16h44M36 5l12 11-12 11" fill="none" stroke="#0B3D91" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <div style="flex: 1.2 1 280px; max-width: 360px; display: flex; flex-direction: column; gap: 10px">
+        <span style="align-self: flex-start; background: #0A1B3D; color: #FFFFFF; font-weight: 800; font-size: 14px; padding: 6px 12px; border-radius: 999px">3 · In Tally</span>
+        <div class="mv-pop" style="position: relative; background: #FFFFFF; border: 1px solid #D8E0EC; border-radius: 14px; overflow: hidden; box-shadow: 0 16px 32px rgba(6,42,102,0.14); font-size: 13px; font-variant-numeric: tabular-nums">
+          <span style="position: absolute; top: 8px; right: 8px; background: #FDF1DA; color: #7A4E00; font-weight: 800; font-size: 11px; letter-spacing: 0.06em; padding: 4px 8px; border-radius: 6px">SAMPLE</span>
+          <div style="background: #EEF1F5; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px">
+            <b style="font-size: 14px">Purchase voucher · No. 5</b>
+            <span style="color: #5B6B85">9-Oct-2026 · Party: Kapoor Stationers</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 74px 74px; gap: 6px; padding: 8px 12px 4px; color: #5B6B85; font-weight: 700; font-size: 12px"><span>Particulars</span><span style="text-align: right">Debit</span><span style="text-align: right">Credit</span></div>
+<div class="mv-vrows">
+<div style="display: grid; grid-template-columns: 1fr 74px 74px; gap: 6px; padding: 5px 12px"><span>Printing &amp; Stationery</span><span style="text-align: right">3,450.00</span><span style="text-align: right"></span></div>
+<div style="display: grid; grid-template-columns: 1fr 74px 74px; gap: 6px; padding: 5px 12px"><span>Input CGST 9%</span><span style="text-align: right">310.50</span><span style="text-align: right"></span></div>
+<div style="display: grid; grid-template-columns: 1fr 74px 74px; gap: 6px; padding: 5px 12px"><span>Input SGST 9%</span><span style="text-align: right">310.50</span><span style="text-align: right"></span></div>
+<div style="display: grid; grid-template-columns: 1fr 74px 74px; gap: 6px; padding: 5px 12px"><span>Kapoor Stationers</span><span style="text-align: right"></span><span style="text-align: right">4,071.00</span></div>
+          <div style="display: grid; grid-template-columns: 1fr 74px 74px; gap: 6px; padding: 7px 12px; border-top: 1px solid #D8E0EC; font-weight: 800"><span>Total</span><span style="text-align: right">4,071.00</span><span style="text-align: right">4,071.00</span></div>
+          <div style="padding: 6px 12px 10px; color: #5B6B85; font-size: 12px; line-height: 1.4">Being goods purchased from Kapoor Stationers vide inv. KS-2231 dt 09-10-2026</div>
+<div style="background: #E3F4EA; color: #0E6B38; font-weight: 700; padding: 8px 12px; display: flex; gap: 8px; align-items: center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#12A150"></circle><path d="M4.5 8.3l2.3 2.3L11.5 6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Posted once, read back from Tally</div>
+          </div>
+          
+        </div>
+        <span style="font-size: 13px; color: #5B6B85">Sample: how this entry appears as a voucher in Tally. Not a Tally screenshot.</span>
+      </div>
+    </div>
+    <span style="font-size: 14px; color: #5B6B85">Real Tickmarks screens. Sample client and sample bills.</span>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video" style="background: #0A1B3D; color: #FFFFFF">
+  <div style="max-width: 1100px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between">
+      <h2 style="margin: 0; font-weight: 900; font-size: 42px; line-height: 1.15">See it work</h2>
+      <span style="font-size: 16px; color: #B8C8E8">80 seconds · the real app on a sample client</span>
+    </div>
+    <video src="assets/tickmarks-demo.mp4" poster="assets/tickmarks-demo-poster.jpg" controls="" muted="" autoplay="" loop="" playsinline="" preload="metadata" aria-label="Tickmarks demo: bills uploaded, an entry checked and approved, posted to Tally, GSTR-2B matched and a bank statement approved" style="width: 100%; border-radius: 16px; display: block; box-shadow: 0 24px 48px rgba(0,0,0,0.35); background: #000000"></video>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 15px; font-weight: 600">
+      <span style="background: #13284F; padding: 8px 12px; border-radius: 8px">1 · Upload bills</span>
+      <span style="background: #13284F; padding: 8px 12px; border-radius: 8px">2 · Check and approve</span>
+      <span style="background: #13284F; padding: 8px 12px; border-radius: 8px">3 · Into Tally</span>
+      <span style="background: #13284F; padding: 8px 12px; border-radius: 8px">4 · GSTR-2B</span>
+      <span style="background: #13284F; padding: 8px 12px; border-radius: 8px">5 · Bank statement</span>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATS -->
+<section id="bills" style="background: #FFFFFF">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 36px">
+    <h2 style="margin: 0; font-weight: 900; font-size: 42px; line-height: 1.15">Any bill, any format</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px">
+      <figure class="mv-lift" style="margin: 0; background: #F5F7FA; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 12px; animation-delay: 0.00s">
+        <div style="height: 170px; border-radius: 10px; overflow: hidden; background: #FFFFFF; border: 1px solid #E3E8F0"><img src="assets/sample-pdf-invoice.jpg" alt="Clean PDF tax invoice" style="width: 100%; display: block"></div>
+        <b style="font-size: 18px">PDF invoice</b>
+      </figure>
+      <figure class="mv-lift" style="margin: 0; background: #F5F7FA; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 12px; animation-delay: 0.70s">
+        <div style="height: 170px; border-radius: 10px; overflow: hidden; background: #FFFFFF; border: 1px solid #E3E8F0"><img src="assets/sample-scan.jpg" alt="Scanned bill with no text layer" style="width: 100%; display: block"></div>
+        <b style="font-size: 18px">Scanned copy</b>
+      </figure>
+      <figure class="mv-lift" style="margin: 0; background: #F5F7FA; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 12px; animation-delay: 1.40s">
+        <div style="height: 170px; border-radius: 10px; overflow: hidden; background: #6B5A48"><img src="assets/sample-phone-photo.jpg" alt="Tilted phone photo of a bill" style="width: 100%; display: block"></div>
+        <b style="font-size: 18px">Phone photo</b>
+      </figure>
+      <figure class="mv-lift" style="margin: 0; background: #F5F7FA; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 12px; animation-delay: 2.10s">
+        <div style="height: 170px; border-radius: 10px; background: #FFFFFF; border: 1px solid #E3E8F0; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 16px; box-sizing: border-box">
+          <span style="align-self: flex-start; background: #FDECEA; color: #8F1D14; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 6px">CREDIT NOTE</span>
+          <span style="height: 8px; border-radius: 4px; background: #E3E8F0; width: 80%"></span>
+          <span style="height: 8px; border-radius: 4px; background: #E3E8F0; width: 60%"></span>
+          <span style="align-self: flex-start; background: #E3ECFB; color: #0B3D91; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 6px">DEBIT NOTE</span>
+          <span style="height: 8px; border-radius: 4px; background: #E3E8F0; width: 70%"></span>
+        </div>
+        <b style="font-size: 18px">Credit and debit notes</b>
+      </figure>
+      <figure class="mv-lift" style="margin: 0; background: #F5F7FA; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 12px; animation-delay: 2.80s">
+        <div style="height: 170px; border-radius: 10px; background: #FFFFFF; border: 1px solid #E3E8F0; overflow: hidden; display: grid; grid-template-columns: 1.15fr 1fr 1.1fr; align-content: start; font-size: 10.5px; font-variant-numeric: tabular-nums"><span style="background: #12A150; color: #FFFFFF; font-weight: 700; padding: 6px 5px">Narration</span><span style="background: #12A150; color: #FFFFFF; font-weight: 700; padding: 6px 5px; text-align: right">Out</span><span style="background: #12A150; color: #FFFFFF; font-weight: 700; padding: 6px 5px; text-align: right">In</span><span style="padding: 7px 5px; border-bottom: 1px solid #E3E8F0">ACH Bajaj Fin.</span><span style="padding: 7px 5px; border-bottom: 1px solid #E3E8F0; text-align: right">12,450.00</span><span style="padding: 7px 5px; border-bottom: 1px solid #E3E8F0; text-align: right"></span><span style="padding: 7px 5px; border-bottom: 1px solid #E3E8F0">UPI Rajdhani</span><span style="padding: 7px 5px; border-bottom: 1px solid #E3E8F0; text-align: right"></span><span style="padding: 7px 5px; border-bottom: 1px solid #E3E8F0; text-align: right">1,01,480.00</span><span style="padding: 7px 5px; border-bottom: 1px solid #E3E8F0">NEFT Prakash</span><span style="padding: 7px 5px; border-bottom: 1px solid #E3E8F0; text-align: right">17,700.00</span><span style="padding: 7px 5px; border-bottom: 1px solid #E3E8F0; text-align: right"></span><span style="padding: 7px 5px">Interest</span><span style="padding: 7px 5px; text-align: right"></span><span style="padding: 7px 5px; text-align: right">1,284.00</span></div>
+        <b style="font-size: 18px">Bank statement in Excel</b>
+      </figure>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px">
+        <b style="font-size: 28px; line-height: 1.25">Drop them in together. Each one is sorted for you.</b>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <span class="mv-chip" style="animation-delay: 0.58s; background: #E3ECFB; color: #0B3D91; font-weight: 700; font-size: 15px; padding: 8px 12px; border-radius: 8px">Purchase</span>
+          <span class="mv-chip" style="animation-delay: 1.11s; background: #FFF4DB; color: #7A4E00; font-weight: 700; font-size: 15px; padding: 8px 12px; border-radius: 8px">Sale</span>
+          <span class="mv-chip" style="animation-delay: 1.63s; background: #E3ECFB; color: #0B3D91; font-weight: 700; font-size: 15px; padding: 8px 12px; border-radius: 8px">Expense</span>
+          <span class="mv-chip" style="animation-delay: 2.16s; background: #FDECEA; color: #8F1D14; font-weight: 700; font-size: 15px; padding: 8px 12px; border-radius: 8px">Credit note</span>
+          <span class="mv-chip" style="animation-delay: 2.68s; background: #EEF1F5; color: #33435C; font-weight: 700; font-size: 15px; padding: 8px 12px; border-radius: 8px">Quotation: not a bill</span>
+          <span class="mv-chip" style="animation-delay: 3.21s; background: #E3F4EA; color: #0E6B38; font-weight: 700; font-size: 15px; padding: 8px 12px; border-radius: 8px">Bank statement</span>
+        </div>
+      </div>
+      <figure style="margin: 0; flex: 1.6 1 520px; min-width: 0">
+        <div style="background: #FFFFFF; border: 1px solid #D8E0EC; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 40px rgba(6,42,102,0.12)">
+          <div style="height: 34px; background: #EEF1F5; display: flex; align-items: center; gap: 7px; padding: 0 14px"><span style="width: 11px; height: 11px; border-radius: 999px; background: #C9D2DF"></span><span style="width: 11px; height: 11px; border-radius: 999px; background: #C9D2DF"></span><span style="width: 11px; height: 11px; border-radius: 999px; background: #C9D2DF"></span></div>
+          <img class="mv-upload-rows" src="assets/upload-list.jpg" alt="Tickmarks list of October documents: purchases, sales, expenses and credit notes marked In Tally, a quotation marked Not a bill, and a bank statement" style="width: 100%; display: block">
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- BILL TO ENTRY -->
+<section style="background: #F5F7FA">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 36px">
+    <h2 style="margin: 0; font-weight: 900; font-size: 42px; line-height: 1.15">Check the bill and the entry side by side</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+      <figure style="margin: 0; flex: 1 1 320px; max-width: 420px; display: flex; flex-direction: column; gap: 12px">
+        <div style="position: relative"><img src="assets/bill-photo.jpg" alt="The phone photo of the Kapoor Stationers bill" style="width: 100%; border-radius: 14px; display: block"><span class="mv-tint"></span><span class="mv-scan"></span></div>
+        <span style="font-size: 16px; font-weight: 700; color: #33435C">The bill as it arrived</span>
+      </figure>
+      <div style="flex: 1.4 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+        <div class="mv-fade" style="position: relative">
+          <img src="assets/read-card.jpg" alt="What Tickmarks read: supplier, bill number, date, tax and total, with all 10 automatic checks passed" style="width: 100%; border-radius: 14px; border: 1px solid #D8E0EC; display: block">
+          <span style="position: absolute; top: -14px; right: 16px; background: #0B3D91; color: #FFFFFF; font-weight: 800; font-size: 15px; padding: 8px 14px; border-radius: 999px">Read and checked</span>
+        </div>
+        <div style="position: relative">
+          <div style="background: #FFFFFF; border-radius: 14px; border: 1px solid #D8E0EC; overflow: hidden"><img class="mv-read-rows" src="assets/entry-card.jpg" alt="The Tally entry with debit and credit lines in the client's own ledgers" style="width: 100%; display: block"></div>
+          <span style="position: absolute; top: -14px; right: 16px; background: #0B3D91; color: #FFFFFF; font-weight: 800; font-size: 15px; padding: 8px 14px; border-radius: 999px">Client's own ledgers</span>
+        </div>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
+      <div style="background: #FFFFFF; border-radius: 14px; padding: 18px; display: flex; gap: 12px; align-items: center"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="none" stroke="#0B3D91" stroke-width="3.5"></circle><path d="M10 15.5l3.5 3.5L20 12" fill="none" stroke="#0B3D91" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-size: 16px; line-height: 1.35">GSTIN, totals, tax type and duplicates checked on every bill</span></div>
+      <div style="background: #FFFFFF; border-radius: 14px; padding: 18px; display: flex; gap: 12px; align-items: center"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M6 15h18M15 6v18" stroke="#0B3D91" stroke-width="3.5" stroke-linecap="round"></path></svg><span style="font-size: 16px; line-height: 1.35">New supplier? A ledger is proposed for you to approve</span></div>
+      <div style="background: #FFFFFF; border-radius: 14px; padding: 18px; display: flex; gap: 12px; align-items: center"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 9h20M5 15h20M5 21h12" stroke="#0B3D91" stroke-width="3.5" stroke-linecap="round"></path></svg><span style="font-size: 16px; line-height: 1.35">Each GST rate goes to its own input ledger</span></div>
+      <div style="background: #FFFFFF; border-radius: 14px; padding: 18px; display: flex; gap: 12px; align-items: center"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M7 16l5 5L24 9" fill="none" stroke="#12A150" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-size: 16px; line-height: 1.35">Nothing goes to Tally until you approve</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- INTO TALLY -->
+<section id="tally" style="background: #FFFFFF">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+    <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 22px">
+      <h2 style="margin: 0; font-weight: 900; font-size: 42px; line-height: 1.15">Approve. It goes into Tally.</h2>
+      <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">
+        <li style="display: flex; gap: 14px; align-items: center"><span class="mv-step" style="width: 40px; height: 40px; flex: 0 0 40px; border-radius: 999px; background: #0B3D91; color: #FFFFFF; font-weight: 800; display: flex; align-items: center; justify-content: center; animation-delay: 0.00s">1</span><span style="font-size: 19px; font-weight: 600">Approve</span></li>
+        <li style="display: flex; gap: 14px; align-items: center"><span class="mv-step" style="width: 40px; height: 40px; flex: 0 0 40px; border-radius: 999px; background: #0B3D91; color: #FFFFFF; font-weight: 800; display: flex; align-items: center; justify-content: center; animation-delay: 2.33s">2</span><span style="font-size: 19px; font-weight: 600">Posted to Tally once</span></li>
+        <li style="display: flex; gap: 14px; align-items: center"><span class="mv-stepg" style="width: 40px; height: 40px; flex: 0 0 40px; border-radius: 999px; background: #12A150; color: #FFFFFF; font-weight: 800; display: flex; align-items: center; justify-content: center; animation-delay: 4.67s">3</span><span style="font-size: 19px; font-weight: 600">Read back, voucher number shown</span></li>
+      </ol>
+      <span style="font-size: 16px; color: #5B6B85">Works with TallyPrime on your office computer.</span>
+    </div>
+    <figure style="margin: 0; flex: 1.7 1 560px; min-width: 0">
+      <div style="background: #FFFFFF; border: 1px solid #D8E0EC; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 40px rgba(6,42,102,0.12)">
+        <div style="height: 34px; background: #EEF1F5; display: flex; align-items: center; gap: 7px; padding: 0 14px"><span style="width: 11px; height: 11px; border-radius: 999px; background: #C9D2DF"></span><span style="width: 11px; height: 11px; border-radius: 999px; background: #C9D2DF"></span><span style="width: 11px; height: 11px; border-radius: 999px; background: #C9D2DF"></span></div>
+        <img class="mv-tally-rows" src="assets/tally-sent.jpg" alt="Send to Tally screen: Tally is connected, 8 sent, 0 waiting, each entry marked In Tally with its voucher number" style="width: 100%; display: block">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- GSTR-2B -->
+<section id="gstr2b" style="background: #0A1B3D; color: #FFFFFF">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 36px">
+    <h2 style="margin: 0; font-weight: 900; font-size: 42px; line-height: 1.15">GSTR-2B against the books, before you file 3B</h2>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+      <div class="mv-tile" style="flex: 1 1 200px; background: #13284F; border: 1px solid #2A4372; border-radius: 16px; padding: 20px; display: flex; gap: 14px; align-items: center">
+        <svg width="40" height="48" viewBox="0 0 40 48" aria-hidden="true"><path d="M4 4h22l10 10v30H4z" fill="#FFFFFF"></path><path d="M26 4v10h10" fill="#D8E0EC"></path><text x="20" y="36" text-anchor="middle" font-family="Inter" font-weight="800" font-size="10" fill="#0B3D91">JSON</text></svg>
+        <span style="font-size: 17px; line-height: 1.35"><b>2B from the GST portal</b></span>
+      </div>
+      <svg width="48" height="28" viewBox="0 0 48 28" aria-hidden="true"><path d="M4 14h36M30 5l10 9-10 9" fill="none" stroke="#FFC233" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <div class="mv-tile" style="flex: 1 1 200px; background: #13284F; border: 1px solid #2A4372; border-radius: 16px; padding: 20px; display: flex; gap: 14px; align-items: center; animation-delay: 1.17s">
+        <svg width="40" height="40" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#FFC233"></rect><path d="M9 17.5l5.5 5.5L25 11.5" fill="none" stroke="#0A1B3D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span style="font-size: 17px; line-height: 1.35"><b>Matched with every purchase in the books</b></span>
+      </div>
+      <svg width="48" height="28" viewBox="0 0 48 28" aria-hidden="true"><path d="M4 14h36M30 5l10 9-10 9" fill="none" stroke="#FFC233" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <div style="flex: 1.4 1 280px; display: flex; flex-direction: column; gap: 8px">
+        <span class="mv-chip" style="animation-delay: 2.33s; background: #E3F4EA; color: #0E6B38; font-weight: 800; font-size: 16px; padding: 10px 14px; border-radius: 10px">Matched: claim it</span>
+        <span class="mv-chip" style="animation-delay: 2.80s; background: #FDF1DA; color: #7A4E00; font-weight: 800; font-size: 16px; padding: 10px 14px; border-radius: 10px">Amounts differ: by how much</span>
+        <span class="mv-chip" style="animation-delay: 3.27s; background: #FDECEA; color: #8F1D14; font-weight: 800; font-size: 16px; padding: 10px 14px; border-radius: 10px">In 2B, not in the books</span>
+        <span class="mv-chip" style="animation-delay: 3.73s; background: #FDECEA; color: #8F1D14; font-weight: 800; font-size: 16px; padding: 10px 14px; border-radius: 10px">In the books, not in 2B: hold the credit</span>
+      </div>
+    </div>
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+      <div style="background: #FFFFFF; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 48px rgba(0,0,0,0.35)">
+        <div style="height: 34px; background: #EEF1F5; display: flex; align-items: center; gap: 7px; padding: 0 14px"><span style="width: 11px; height: 11px; border-radius: 999px; background: #C9D2DF"></span><span style="width: 11px; height: 11px; border-radius: 999px; background: #C9D2DF"></span><span style="width: 11px; height: 11px; border-radius: 999px; background: #C9D2DF"></span></div>
+        <img class="mv-gst-rows" src="assets/gstr2b.jpg" alt="GSTR-2B reconciliation screen: 3 of 5 bills matched; Prakash Hardware reported taxable 14,000 and tax 2,520 in 2B against 15,000 and 2,700 in the books; one bill in 2B not yet in the books; one booked bill not in 2B" style="width: 100%; display: block">
+      </div>
+      <span style="font-size: 14px; color: #B8C8E8">Real Tickmarks screen. Sample client and sample 2B file.</span>
+    </figure>
+  </div>
+</section>
+
+<!-- BANK -->
+<section id="bank" style="background: #FFFFFF">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap-reverse; gap: 40px; align-items: center">
+    <figure style="margin: 0; flex: 1.7 1 560px; min-width: 0">
+      <div style="background: #FFFFFF; border: 1px solid #D8E0EC; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 40px rgba(6,42,102,0.12)">
+        <div style="height: 34px; background: #EEF1F5; display: flex; align-items: center; gap: 7px; padding: 0 14px"><span style="width: 11px; height: 11px; border-radius: 999px; background: #C9D2DF"></span><span style="width: 11px; height: 11px; border-radius: 999px; background: #C9D2DF"></span><span style="width: 11px; height: 11px; border-radius: 999px; background: #C9D2DF"></span></div>
+        <img class="mv-bank-rows" src="assets/bank-lines.jpg" alt="Bank statement screen: 9 lines read from an HDFC statement, 7 ready to approve and 2 that need a ledger chosen" style="width: 100%; display: block">
+      </div>
+    </figure>
+    <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 22px">
+      <h2 style="margin: 0; font-weight: 900; font-size: 42px; line-height: 1.15">Bank statements too</h2>
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; gap: 12px; align-items: center"><b style="font-size: 30px; color: #12A150; min-width: 44px">7</b><span style="font-size: 18px">lines ready, ledger suggested</span></div>
+        <div style="display: flex; gap: 12px; align-items: center"><b style="font-size: 30px; color: #B86E00; min-width: 44px">2</b><span style="font-size: 18px">lines need you to pick a ledger</span></div>
+      </div>
+      <span style="font-size: 16px; color: #5B6B85">Excel, CSV or PDF from net banking. One sample HDFC statement shown.</span>
+    </div>
+  </div>
+</section>
+
+<!-- START -->
+<section style="background: #F5F7FA">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 20px">
+    <div style="flex: 1 1 420px; background: #FFFFFF; border: 1px solid #D8E0EC; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+      <span style="font-weight: 800; font-size: 14px; color: #0B3D91">SOLO CA OR SMALL PRACTICE</span>
+      <b style="font-size: 26px; line-height: 1.25">Sign up and start with one client today</b>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 15px; font-weight: 600">
+        <span style="background: #EEF1F5; padding: 8px 12px; border-radius: 8px">20 pages free</span><span style="background: #EEF1F5; padding: 8px 12px; border-radius: 8px">No card</span><span style="background: #EEF1F5; padding: 8px 12px; border-radius: 8px">From ₹999 a month</span>
+      </div>
+      <a href="pricing.html" style="align-self: flex-start; text-decoration: none; background: #0B3D91; color: #FFFFFF; font-weight: 700; padding: 14px 22px; border-radius: 10px">See plans</a>
+    </div>
+    <div style="flex: 1 1 420px; background: #0A1B3D; color: #FFFFFF; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+      <span style="font-weight: 800; font-size: 14px; color: #FFC233">FIRM WITH A TEAM</span>
+      <b style="font-size: 26px; line-height: 1.25">Many clients and a team of staff</b>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 15px; font-weight: 600">
+        <span style="background: #13284F; padding: 8px 12px; border-radius: 8px">One plan, every client</span><span style="background: #13284F; padding: 8px 12px; border-radius: 8px">8 or unlimited staff logins</span><span style="background: #13284F; padding: 8px 12px; border-radius: 8px">Larger firms: we quote</span>
+      </div>
+      <a href="firms.html" style="align-self: flex-start; text-decoration: none; background: #FFC233; color: #0A1B3D; font-weight: 800; padding: 14px 22px; border-radius: 10px">Book a demo</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background: #FFFFFF">
+  <div style="max-width: 860px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 12px">
+    <h2 style="margin: 0 0 12px; font-weight: 900; font-size: 36px">Questions</h2>
+    <details style="border-bottom: 1px solid #E3E8F0; padding: 18px 0"><summary style="font-weight: 700; font-size: 19px">Which Tally versions?</summary><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.6; color: #33435C">TallyPrime, with or without TSS. Tally import files are also available where Tally runs on a client's computer.</p></details>
+    <details style="border-bottom: 1px solid #E3E8F0; padding: 18px 0"><summary style="font-weight: 700; font-size: 19px">Does it post anything on its own?</summary><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.6; color: #33435C">No. Every entry waits for a person on your team to approve it.</p></details>
+    <details style="border-bottom: 1px solid #E3E8F0; padding: 18px 0"><summary style="font-weight: 700; font-size: 19px">Where is client data stored?</summary><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.6; color: #33435C">On servers in Mumbai.</p></details>
+  </div>
+</section>
+
+<section style="background: #FFC233">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+    <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 8px"><b style="font-size: 36px; font-weight: 900; line-height: 1.15">Start free with 20 pages</b><span style="font-size: 19px; color: #3A3320">No card. Plans from ₹999 a month.</span></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="pricing.html" style="text-decoration: none; background: #0B3D91; color: #FFFFFF; font-weight: 700; padding: 16px 24px; border-radius: 12px">Start free</a><a href="firms.html" style="text-decoration: none; background: #FFFFFF; color: #0B3D91; font-weight: 700; padding: 16px 24px; border-radius: 12px">Book a demo</a></div>
+  </div>
+</section>
+
+<footer style="background: #0A1B3D; color: #B8C8E8">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px; display: flex; flex-wrap: wrap; gap: 40px; font-size: 15px; line-height: 1.9">
+    <div style="flex: 1 1 280px"><b style="color: #FFFFFF; font-size: 18px">Tickmarks</b><br>A product of Aarvion AI<br>J-10, Green Park Main, New Delhi 110016, India<br>GSTIN 06ABFCA1601C1ZI<br><a href="mailto:support@aarvion.ai" style="color: #B8C8E8">support@aarvion.ai</a> · <a href="mailto:sales@aarvion.ai" style="color: #B8C8E8">sales@aarvion.ai</a><br><a href="tel:+917303474258" style="color: #B8C8E8">+91 73034 74258</a></div>
+    <div style="flex: 0 1 160px"><b style="color: #FFFFFF">Product</b><br><a href="index.html#bills" style="color: #B8C8E8">How it works</a><br><a href="pricing.html" style="color: #B8C8E8">Pricing</a><br><a href="https://account.aarvion.ai" style="color: #B8C8E8">Log in</a></div>
+    <div style="flex: 0 1 160px"><b style="color: #FFFFFF">Company</b><br><a href="firms.html" style="color: #B8C8E8">For firms</a><br><a href="contact.html" style="color: #B8C8E8">Contact us</a></div>
+    <div style="flex: 0 1 200px"><b style="color: #FFFFFF">Policies</b><br><a href="terms.html" style="color: #B8C8E8">Terms of use</a><br><a href="privacy.html" style="color: #B8C8E8">Privacy policy</a><br><a href="refund.html" style="color: #B8C8E8">Refund and cancellation</a></div>
+  </div>
+</footer>
+</div>
+</body>
+</html>
